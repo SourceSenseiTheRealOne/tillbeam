@@ -1,0 +1,25 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:06.000 line:84%
+Bob builds a wallet. At the café, his users lose signal just when they need to pay.
+
+00:00:06.000 --> 00:00:12.000 line:84%
+He looks for offline payments on Stellar and finds a TypeScript SDK.
+
+00:00:12.000 --> 00:00:18.000 line:84%
+Bob plugs in his existing signer. The keys stay inside the wallet.
+
+00:00:18.000 --> 00:00:24.000 line:84%
+Leo’s connected till creates a request. Mia checks the café address and the amount.
+
+00:00:24.000 --> 00:00:30.000 line:84%
+Her phone signs locally. Leo scans the signed QR and sends it to Stellar.
+
+00:00:30.000 --> 00:00:36.000 line:84%
+The till saved the transaction ID before sending. Leo does not charge Mia again.
+
+00:00:36.000 --> 00:00:42.000 line:84%
+Leo reopens the till. It checks the original transfer against the order.
+
+00:00:42.000 --> 00:00:48.000 line:84%
+Build your first checkout with Tillbeam. Read the guide at tillbeam.netlify.app/docs/

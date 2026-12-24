@@ -1,0 +1,21 @@
+{
+  "extends": "./tsconfig.sdk.json",
+  "compilerOptions": {
+    "rootDir": ".",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "jsx": "react-jsx",
+    "types": [
+      "node",
+      "vite/client"
+    ],
+    "allowJs": true,
+    "noEmit": true
+  },
+  "include": [
+    "src",
+    "web/src",
+    "tests/*.ts",
+    "docs/.vitepress/config.mts"
+  ]
+}

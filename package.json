@@ -1,0 +1,59 @@
+{
+  "name": "tillbeam",
+  "version": "0.1.0",
+  "license": "MIT",
+  "description": "Stellar Testnet offline payment authorization and receipt recovery",
+  "repository": "github:SourceSenseiTheRealOne/tillbeam",
+  "type": "module",
+  "files": [
+    "dist/sdk"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/sdk/index.d.ts",
+      "import": "./dist/sdk/index.js"
+    }
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "packageManager": "pnpm@12.30.1",
+  "scripts": {
+    "build:sdk": "tsc -p tsconfig.sdk.json",
+    "dev": "node scripts/visuals.mjs && vite web --host 127.0.0.1",
+    "test": "vitest run tests",
+    "build:site": "node scripts/visuals.mjs && vite build web --outDir ../dist/site --emptyOutDir && vitepress build docs --outDir dist/site/docs",
+    "build": "pnpm build:sdk && pnpm build:site",
+    "check": "tsc --noEmit",
+    "verify": "pnpm test && pnpm build && pnpm check",
+    "demo": "pnpm build:sdk && node examples/testnet.mjs",
+    "proof": "node examples/proof.mjs",
+    "test:e2e": "node tests/browser.mjs"
+  },
+  "dependencies": {
+    "@stellar/stellar-sdk": "17.5.0",
+    "idb": "8.0.4"
+  },
+  "devDependencies": {
+    "@fontsource-variable/space-grotesk": "5.3.1",
+    "@fontsource/ibm-plex-mono": "5.3.2",
+    "@phosphor-icons/react": "2.1.10",
+    "@types/node": "26.6.12",
+    "@types/qrcode": "1.5.6",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@types/three": "0.188.0",
+    "fake-indexeddb": "6.2.9",
+    "jsqr": "1.4.0",
+    "playwright": "1.66.1",
+    "prettier": "3.10.3",
+    "qrcode": "1.5.4",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "three": "0.188.0",
+    "typescript": "7.1.2",
+    "vite": "8.4.6",
+    "vitepress": "1.6.4",
+    "vitest": "5.1.2"
+  }
+}

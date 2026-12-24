@@ -1,0 +1,5 @@
+# Scope and toolchain
+
+Safe Chain Labs, 24 December 2026. A small public demonstration for wallet and merchant developers. Only disposable Stellar Testnet accounts, native XLM and single signature classic payments. No customer data or real funds. No custody, user registration, backend, database service or containers. No claims of compliance or audit. One modular static site on Netlify Free with React, Vite, Three.js, selected React Bits visuals, Scroll Craft and VitePress. Local state is per browser origin and subject to eviction. An offline authorization is not settlement. Use a host owned durable journal in production.
+
+Pin direct releases in package.json and transitive versions in pnpm-lock.yaml. Node 26.13.1 and pnpm 12.30.1 are the build environment. The SDK runs on supported Node versions from 22.12 and targets modern browsers. Vitest tests domain behavior. Chromium checks the site. No privileged environment variables. Production is a reviewed static build. Target development for changes, then staging and main.

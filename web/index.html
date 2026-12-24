@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tillbeam | Offline signing for Stellar</title>
+    <meta
+      name="description"
+      content="Add offline payment signing and receipt recovery to your Stellar wallet. Try Tillbeam on Testnet and read the SDK docs."
+    />
+    <link rel="icon" href="/mark.svg" />
+    <link rel="stylesheet" href="/scrollcraft.css" />
+    <link rel="stylesheet" href="/src/style.css" />
+    <script defer src="/scrollcraft.js"></script>
+  </head>
+  <body>
+    <header>
+      <nav class="shell">
+        <a href="#story" class="brand"
+          ><img alt="" width="35" height="35" src="/mark.svg" />Tillbeam</a
+        ><a href="#try">Try it</a><a href="/docs/">Docs</a
+        ><a href="https://github.com/SourceSenseiTheRealOne/tillbeam"
+          >GitHub <span aria-hidden="true">↗</span></a
+        >
+      </nav>
+    </header>
+    <main>
+      <section
+        id="story"
+        aria-label="A café checkout"
+        data-sc-act="pin"
+        data-sc-span="4.6"
+      >
+        <div class="stage" data-sc-stage>
+          <div class="shell hero">
+            <div class="art">
+              <img
+                src="/counter.webp"
+                alt="A café till with a curved receipt for a five XLM latte"
+                width="980"
+                height="940"
+              /><canvas aria-hidden="true"></canvas>
+            </div>
+            <div class="beats">
+              <article>
+                <small>Stellar payments SDK</small>
+                <h1>No signal.<br /><em>Still paid.</em></h1>
+                <p>
+                  Let customers sign offline. Your connected checkout sends the
+                  payment and checks the receipt.
+                </p>
+                <div class="actions">
+                  <a class="primary" href="#try"
+                    >Try Testnet <span aria-hidden="true">↗</span></a
+                  ><button type="button" id="watch">
+                    <span aria-hidden="true">▶</span> Watch film
+                  </button>
+                </div>
+              </article>
+              <article>
+                <h2>Bob builds a wallet.</h2>
+                <p>
+                  His users keep losing signal at their favourite café. Bob
+                  looks for a way to let them pay without leaving the queue.
+                </p>
+                <p>
+                  He finds Tillbeam and connects it to the signer his wallet
+                  already uses.
+                </p>
+              </article>
+              <article>
+                <h2>Mia has no signal.</h2>
+                <p>
+                  Leo’s till is online. It reads Mia’s public address and shows
+                  her a QR request for 5 XLM.
+                </p>
+                <p>
+                  She checks the amount and the café’s address. Her phone signs
+                  without going online.
+                </p>
+              </article>
+              <article>
+                <h2>The reply goes missing.</h2>
+                <p>
+                  Leo scans Mia’s signed QR and sends the payment to Stellar.
+                  His connection drops before he sees the result.
+                </p>
+                <p>
+                  Tillbeam saved the transaction ID. Leo checks it instead of
+                  asking Mia to pay again.
+                </p>
+              </article>
+              <article>
+                <h2>One latte.<br /><em>One payment.</em></h2>
+                <p>
+                  The till reconnects. Tillbeam checks who paid, who received
+                  the money, the order and the exact amount.
+                </p>
+                <p>Leo hands Mia her coffee.</p>
+              </article>
+            </div>
+          </div>
+          <div class="shell spine">
+            <div id="chapters" aria-label="Story chapters"></div>
+            <span>By Safe Chain Labs</span>
+          </div>
+        </div>
+      </section>
+      <section class="shell block" id="try">
+        <div class="intro">
+          <small>Live on Stellar Testnet</small>
+          <h2>Lose the reply.<br />Find the payment.</h2>
+          <p>
+            Run a real test payment. No wallet or real funds needed. The two
+            sides exchange QR images in this browser.
+          </p>
+        </div>
+        <div id="demo"><p>JavaScript is required to run the checkout.</p></div>
+      </section>
+      <section class="shell block" id="proof">
+        <h2>Check the ledger.</h2>
+        <p>
+          Two original Testnet payments. The lost reply was a controlled test,
+          not a network outage.
+        </p>
+        <div id="payments"></div>
+      </section>
+      <section class="shell block" id="start">
+        <h2>Build it into<br />your wallet.</h2>
+        <div>
+          <p>
+            Keep the keys in your wallet. Give Tillbeam the payment details and
+            a signing callback.
+          </p>
+          <a href="/docs/" class="primary"
+            >Read the docs <span aria-hidden="true">↗</span></a
+          >
+        </div>
+      </section>
+    </main>
+    <footer class="shell">
+      <b>Safe Chain Labs</b><a href="/docs/security.html">Limits</a
+      ><a href="https://github.com/SourceSenseiTheRealOne/tillbeam">GitHub ↗</a>
+    </footer>
+    <dialog aria-label="The Tillbeam film">
+      <button id="close" aria-label="Close film">Close ×</button
+      ><video
+        controls
+        playsinline
+        preload="none"
+        poster="/poster.webp"
+        src="/tillbeam.mp4"
+      >
+        <track
+          default
+          src="/film.vtt"
+          kind="captions"
+          srclang="en"
+          label="English"
+        />
+      </video>
+      <div id="caption" hidden></div>
+    </dialog>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

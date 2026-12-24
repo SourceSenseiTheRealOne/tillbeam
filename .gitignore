@@ -1,0 +1,16 @@
+node_modules/
+.generated/
+web/public/react-bits-license.txt
+.netlify/
+.env*
+*.log
+.codegraph/
+.hermes/
+.private/
+dist/
+coverage/
+cache/
+*.tgz
+test-results/
+playwright-report/
+*.tsbuildinfo
