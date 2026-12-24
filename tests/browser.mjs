@@ -24,6 +24,28 @@ try {
       if (m.type() === "error") errors.push(m.text().slice(0, 140));
     });
     page.setDefaultTimeout(10000);
+    // A cold fragment visit must survive the change from static to pinned story.
+    const checkout = new URL("#try", url).href;
+    await page.goto(checkout);
+    await page.waitForSelector("#story[data-step]");
+    const start = page.getByRole("button", { name: "Start checkout" });
+    await start.waitFor();
+    const checkCheckout = async () => {
+      assert.equal(page.url(), checkout);
+      await page.waitForFunction(() => {
+        const top = document.querySelector("#try").getBoundingClientRect().top;
+        return Math.abs(top - 70) < 2;
+      });
+      const box = await start.boundingBox();
+      console.log(width, "checkout button", box.y);
+      assert.ok(box.y > 0 && box.y + box.height <= page.viewportSize().height);
+    };
+    await checkCheckout();
+    await page.locator('a[href="#story"]').click();
+    await page.waitForFunction(() => scrollY === 0);
+    await page.locator('nav a[href="#try"]').press("Enter");
+    await checkCheckout();
+    await page.goto("about:blank");
     const response = await page.goto(url);
     assert.equal(response.status(), 200);
     const check = async () =>

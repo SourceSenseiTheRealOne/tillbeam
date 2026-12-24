@@ -74,6 +74,10 @@ header {
   width: 100%;
   z-index: 5;
 }
+/* Let initial fragment navigation finish before the pinned layout mounts. */
+html:not(.moving) {
+  scroll-behavior: auto;
+}
 .moving header {
   position: fixed;
   background: var(--bg);

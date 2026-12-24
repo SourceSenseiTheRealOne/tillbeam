@@ -79,7 +79,14 @@ async function start() {
     sc = window.ScrollCraft.mount(one("main"), { lerp: 0.16 });
     update();
   }
+  // Pinning changes the story height after native fragment navigation.
+  // Keep the destination in view unless the visitor has already moved away.
+  const target = document.querySelector(".block:target");
+  const top = target?.getBoundingClientRect().top;
   motion();
+  if (sc && target && top !== undefined && Math.abs(top) < innerHeight / 2) {
+    target.scrollIntoView({ behavior: "instant" });
+  }
   reduced.addEventListener("change", motion);
   matchMedia("(max-height: 570px)").addEventListener("change", motion);
 }
